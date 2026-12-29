@@ -16,17 +16,17 @@ async function run(key,code){
   store(K,JSON.stringify({code,key}));
   // Keep the code in the address so "Add to Home Screen" and sharing with a caregiver both work.
   if(clean(location.hash.slice(1))!==code)history.replaceState(null,'','#'+code);
-  open=true;const s=document.createElement('script');s.textContent=t;document.body.append(s);return true;
+  open=true;document.title='Elevate recovery app';const s=document.createElement('script');s.textContent=t;document.body.append(s);return true;
 }
+/* No code yet: the public questions page, with a box for the code. */
 function form(msg){
-  box.innerHTML=`<main style="padding:28px 22px;max-width:520px;margin:auto"><img src="logo.png" alt="Elevate Oral Surgery" style="width:190px;background:#fff;border-radius:8px;padding:6px"><h1>Recovery guide</h1><p>This guide is for patients of Elevate Oral Surgery. Scan the QR code on your handout, or type the code printed under it.</p><form><label for="code">Code from your handout</label><input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><p id="msg" role="alert" style="font-weight:700"></p><button class="btn">Open my guide</button></form><p>Lost your handout? Call the office at <a href="tel:+14236025170">423-602-5170</a>. In an emergency, call 911.</p></main>`;
-  document.getElementById('msg').textContent=msg||'';
-  box.querySelector('form').onsubmit=e=>{e.preventDefault();const c=clean(document.getElementById('code').value);if(c.length<4){document.getElementById('msg').textContent='Type the code printed on your handout.';return}attempt(c)};
+  window.elevateFaq(box,msg,v=>{const c=clean(v);if(c.length<4){document.getElementById('msg').textContent='Type the code printed on your handout.';return}attempt(c)});
+  if(msg){const m=document.getElementById('msg');if(m)m.scrollIntoView({block:'center'})}
 }
 async function attempt(code,quiet){
-  const m=document.getElementById('msg'),b=box.querySelector('button');if(m){m.textContent='Checking…';b.disabled=true}
+  const m=document.getElementById('msg'),b=box.querySelector('#unlock button');if(m){m.textContent='Checking…';b.disabled=true}
   try{if(await run(await derive(code),code))return true;if(!quiet)form('That code did not work. Check it and try again.')}
-  catch(e){if(!quiet)form(window.crypto&&crypto.subtle?'We could not load the guide. Check your internet connection and try again.':'Please update your phone’s browser, or call us.')}
+  catch(e){if(!quiet)form(window.crypto&&crypto.subtle?'We could not load the guide. Check your internet connection and try again.':'Please update your phone’s browser, or call our office.')}
   return false;
 }
 async function start(){
