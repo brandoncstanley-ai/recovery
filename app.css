@@ -90,3 +90,5 @@ textarea{font-family:inherit;color:inherit;line-height:1.4;resize:vertical}
 .tight .lab{padding:12px 14px;margin:10px 0}.tight .lab h2{margin:0 0 6px;font-size:18px}.tight .lrow{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:6px 0;align-items:baseline}.tight .lrow dd{font-size:16px}
 .pic{border-radius:16px;overflow:hidden;margin:0 0 12px}.pic svg,.sinuscard>svg{display:block;width:100%;height:auto}.sinuscard{overflow:hidden}.sinuscard>svg{margin:-16px -16px 12px;width:calc(100% + 32px)}.act{margin:0 0 26px}.act h3{display:flex;gap:9px;align-items:center;font-size:19px;margin-bottom:5px}.act h3 svg{color:var(--bad);flex:none}.act p{margin:0 0 8px}.act .instead{background:var(--okbg);border-radius:12px;padding:10px 14px}
 @media (prefers-reduced-motion:no-preference){.puffs{transform-box:fill-box;transform-origin:50% 0;animation:puff 2.6s ease-in-out infinite}}@keyframes puff{0%,100%{transform:scale(.78)}55%,75%{transform:scale(1)}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.duo .btn{margin-bottom:0}
