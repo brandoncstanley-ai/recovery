@@ -22,7 +22,7 @@ button{cursor:pointer;border:0;background:none}
 .top img{height:27px;display:block}
 .help{background:#1d3c59;color:#fff;font-weight:700;font-size:15px;padding:10px 16px;min-height:44px;border-radius:12px;flex:none}
 .draft{background:var(--sun);color:#2c1f00;font-size:14px;font-weight:700;padding:7px 18px;text-align:center}
-nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px 4px max(6px,env(safe-area-inset-bottom));z-index:3}
+nav{position:sticky;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--bg);border-top:1px solid var(--line);padding:4px 4px max(6px,env(safe-area-inset-bottom));z-index:3}
 nav button{min-height:56px;font-size:13px;font-weight:600;color:var(--soft);display:grid;justify-items:center;align-content:center;gap:3px;border-radius:12px;padding:0}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--act);background:var(--field);font-weight:800}
